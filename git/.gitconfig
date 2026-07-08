@@ -40,10 +40,9 @@
 	d = diff
 	co = checkout
 	ci = commit
-	w = whatchanged
 	br = branch
 	hist = log --color --graph --pretty=format:'%Cred%h%Creset -%C(yellow)%d%Creset %s %Cgreen(%cr) %C(bold blue)<%an>%Creset' --abbrev-commit
-	datetag = '!git tag `date "+%Y%m%d%H%M"`'
+	changelog = log --date=short --color=auto --graph --pretty=format:'%Cred%h%Creset -%C(yellow)%d%Creset %s %Cgreen(%ad) %C(bold blue)<%an>%Creset' --abbrev-commit
 
 [push]
 	default = tracking
@@ -77,3 +76,5 @@
 	xfuncname="^(\\((def|test).*)$"
 [init]
 	defaultBranch = master
+[safe]
+	directory = /home/junie/src/ciab

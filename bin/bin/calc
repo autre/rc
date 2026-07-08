@@ -1,4 +1,3 @@
 #!/bin/sh
 
-awk 'BEGIN { printf "%.3f\n", '"$*"'}'
-
+awk 'BEGIN { printf "%.6g\n", '"$*"'}'
