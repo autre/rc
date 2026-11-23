@@ -26,7 +26,7 @@ export PAGER=less
 export BROWSER=firefox
 export EDITOR=vim
 export PATH=$HOME/bin:$PATH
-export TERM=xterm-256color # for a tmux -2 session (also for screen)
+export TERM=xterm-ghostty
 export LC_TIME=el_GR.UTF-8
 
 unset MAILCHECK
@@ -44,10 +44,21 @@ export FZF_CTRL_T_COMMAND="$FZF_DEFAULT_COMMAND"
 export FZF_ALT_C_COMMAND="$FZF_DEFAULT_COMMAND"
 export FZF_DEFAULT_OPTS='--color fg:242,bg:236,hl:65,fg+:15,bg+:239,hl+:108 --color info:108,prompt:109,spinner:108,pointer:168,marker:168'
 
-export SDKMAN_DIR="/home/vassilis/.sdkman"
-[[ -s "/home/vassilis/.sdkman/bin/sdkman-init.sh" ]] && source "/home/vassilis/.sdkman/bin/sdkman-init.sh"
-
-export BUN_INSTALL="$HOME/.bun"
-export PATH=$BUN_INSTALL/bin:$PATH
-
 export PATH="$HOME/.local/bin:$PATH"
+
+export SDKMAN_DIR="$HOME/.sdkman"
+[[ -s "$HOME/.sdkman/bin/sdkman-init.sh" ]] && source "$HOME/.sdkman/bin/sdkman-init.sh"
+
+case ":$PATH:" in
+    *":/home/vassilis/.jbcontext/bin:"*) ;;
+    *) export PATH="$PATH:/home/vassilis/.jbcontext/bin" ;;
+esac
+
+FNM_PATH="$HOME/.local/share/fnm"
+if [ -d "$FNM_PATH" ]; then
+  export PATH="$FNM_PATH:$PATH"
+  eval "$(fnm env)"
+fi
+
+export PATH=/home/vassilis/.opencode/bin:$PATH
+export PATH=/home/vassilis/.config/.ebcli-virtual-env/executables:$PATH

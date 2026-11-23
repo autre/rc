@@ -20,3 +20,5 @@ alias gs='git status'
 alias gd='git diff'
 alias tmux='tmux -2'
 alias cal='cal -m'
+alias nvm=fnm
+alias docker=podman
