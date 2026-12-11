@@ -1,0 +1,19 @@
+
+language = el
+theme = tiki-love-dark
+font-family = mononoki
+font-size = 18
+
+cursor-style = block
+cursor-style-blink = false
+shell-integration-features = no-cursor
+
+copy-on-select = true
+keybind = performable:ctrl+shift+c=copy_to_clipboard
+keybind = ctrl+shift+v=paste_from_clipboard
+# Workaround for ghostty-org/ghostty#13903: apps that write the clipboard both
+# natively and via OSC 52 (opencode, Claude Code) leave GDK's cached clipboard
+# formats empty, so ctrl+shift+v silently does nothing. Costs OSC 52 writes from
+# remote apps (ssh + tmux/nvim yank to clipboard).
+clipboard-write = deny
+selection-invert-fg-bg = true

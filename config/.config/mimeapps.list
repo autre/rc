@@ -1,0 +1,8 @@
+[Default Applications]
+x-scheme-handler/jetbrains=jetbrainsd.desktop
+x-scheme-handler/zcode=zcode.desktop
+text/markdown=firefox.desktop
+text/x-markdown=firefox.desktop
+
+[Added Associations]
+x-scheme-handler/zcode=zcode.desktop;

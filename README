@@ -5,6 +5,18 @@ Stow directory is ~/.rc, target is ~/. Deploy with:
     cd ~ && stow -d .rc -t . <package>
     cd ~ && stow -R -d .rc -t . config    # after adding/removing files
 
+Un-stow (removes only the symlinks, files stay in ~/.rc):
+
+    cd ~ && stow -D -v -d .rc -t . config
+
+To go back to plain files in ~/.config afterwards:
+
+    cd ~ && for p in sway ghostty htop systemd mimeapps.list; do
+        rm ".config/$p" && mv ".rc/config/.config/$p" ".config/$p"
+    done
+    # single files: opencode/opencode.json, gh/config.yml,
+    #               autostart/jetbrains-toolbox.desktop are handled the same way
+
 Packages:
     bash     ~/.bashrc, .bash_profile, .bash_aliases, .inputrc, .screenrc, ...
     bin      ~/bin
