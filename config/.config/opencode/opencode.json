@@ -1,18 +1,5 @@
 {
   "$schema": "https://opencode.ai/config.json",
-  "mcp": {
-    "servers": {
-      "aws-mcp": {
-        "type": "remote",
-        "url": "https://aws-mcp.eu-central-1.api.aws/mcp",
-        "pool": true
-      },
-      "atlassian": {
-        "type": "remote",
-        "url": "https://mcp.atlassian.com/v2/mcp"
-      }
-    }
-  },
   "plugins": [
     "open-codebase-index",
     "opencode-parser"
