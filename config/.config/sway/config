@@ -52,6 +52,8 @@ exec swaync
 # instead of night shift
 exec wlsunset -l 37.98 -L 23.72
 
+exec /usr/lib/polkit-gnome/polkit-gnome-authentication-agent-1
+
 input type:keyboard {
     xkb_layout us,gr
     xkb_options grp:caps_toggle
