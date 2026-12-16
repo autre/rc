@@ -21,7 +21,8 @@ Packages:
     bash     ~/.bashrc, .bash_profile, .bash_aliases, .inputrc, .screenrc, ...
     bin      ~/bin
     git      ~/.gitconfig, .gitattributes
-    xinit    ~/.Xdefaults and the X resources themes
+    dircolors  ls colors (not stowed - the pointer is linked by hand):
+               ln -sfn .rc/dircolors/256dark.dircolors ~/.current.dircolors
     config   selections from ~/.config (sway, ghostty, htop, systemd, ...)
 
 Not tracked under config/: anything the app generates or stores state in
