@@ -21,7 +21,7 @@ set $menu wmenu-run
 ### Output configuration
 #
 # Default wallpaper (more resolutions are available in /usr/share/backgrounds/sway/)
-output * bg /home/vassilis/tmp/swimming-under-sea-with-exotic-fish-from-Over-The-Deep-Blue-Sea-by-Daisaku-Ikeda-and-Brian-Wildsmith.jpg fill
+output * bg ~/.config/sway/swimming-under-sea-with-exotic-fish-from-Over-The-Deep-Blue-Sea-by-Daisaku-Ikeda-and-Brian-Wildsmith.jpg fill
 
 #
 # Example configuration:
@@ -221,32 +221,8 @@ bindsym $mod+r mode "resize"
     # Special key to take a screenshot with grim
     bindsym Print exec grim
 
-#
-# Status Bar:
-#
-# Read `man 5 sway-bar` for more information about this section.
-bar {
-    position top
-    height 30
-    font pango:mononoki 10
-    status_command python3 /home/vassilis/.config/sway/scripts/statusbar.py
-
-    workspace_buttons yes
-    binding_mode_indicator yes
-    separator_symbol "  •  "
-
-    colors {
-        background #11111b
-        statusline #cdd6f4
-        separator #45475a
-
-        # border           background       text
-        focused_workspace  #89b4fa          #89b4fa          #11111b
-        active_workspace   #45475a          #313244          #cdd6f4
-        inactive_workspace #11111b00        #11111b00        #6c7086
-        urgent_workspace   #f38ba8          #f38ba8          #11111b
-        binding_mode       #f9e2af          #f9e2af          #11111b
-    }
-}
+# Active profile. Switch: comment one line, uncomment the other, reload (Mod+Shift+c).
+include ~/.config/sway/profiles/openlook.conf
+# include ~/.config/sway/profiles/default.conf
 
 include /etc/sway/config.d/*

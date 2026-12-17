@@ -3,6 +3,7 @@
 
 import json
 import locale
+import os
 import re
 import shutil
 import subprocess
@@ -14,14 +15,14 @@ from pathlib import Path
 
 POLL_INTERVAL = 2
 
-TEXT = "#cdd6f4"
-SUBTEXT = "#a6adc8"
-BLUE = "#89b4fa"
-GREEN = "#a6e3a1"
-YELLOW = "#f9e2af"
-RED = "#f38ba8"
-MAUVE = "#cba6f7"
-TEAL = "#94e2d5"
+if os.environ.get("SWAY_PROFILE") == "openlook":
+    TEXT, SUBTEXT = "#000000", "#404040"
+    BLUE, GREEN, YELLOW = "#1a3a6b", "#14532d", "#7a5a00"
+    RED, MAUVE, TEAL = "#8b0000", "#4b1a5e", "#0f4c4c"
+else:
+    TEXT, SUBTEXT = "#cdd6f4", "#a6adc8"
+    BLUE, GREEN, YELLOW = "#89b4fa", "#a6e3a1", "#f9e2af"
+    RED, MAUVE, TEAL = "#f38ba8", "#cba6f7", "#94e2d5"
 
 FOCUSED = {"title": ""}
 
@@ -256,7 +257,7 @@ def status_blocks(previous_cpu):
 
     now = datetime.now()
     blocks.append(block("date", now.strftime("%a %d %b"), SUBTEXT))
-    blocks.append(block("clock", now.strftime("%H:%M:%S"), GREEN))
+    blocks.append(block("clock", now.strftime("%-I:%M:%S %p"), GREEN))
     return blocks, previous_cpu
 
 
